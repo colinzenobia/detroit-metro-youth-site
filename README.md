@@ -15,5 +15,4 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 
 ## Before launch
 
-- "Give to DMY" on `give.html` still goes to the giving page on the current Squarespace site. It needs a direct giving link before the domain moves.
-- `student-leadership.html` says applications are closed. When they open, change that section and link the form.
+- Pick a host and move the domain. "Give to DMY" goes to the Detroit Metro District giving page, where people choose the fund.
