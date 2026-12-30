@@ -6,7 +6,8 @@ UID:convention-2027@detroitmetroyouth.com
 DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270214
-SUMMARY:Metro Youth Convention
+SUMMARY:Detroit Metro Convention
+DESCRIPTION:Our youth convention\, open to the whole Detroit Metro District.
 URL:https://www.detroitmetroyouth.com/
 END:VEVENT
 END:VCALENDAR

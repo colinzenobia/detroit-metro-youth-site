@@ -57,6 +57,7 @@ abbr{text-decoration:none}
 .con-photo{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 22%;border:solid var(--pink);border-width:12px 12px 12px;transform:rotate(-2deg)}
 .con-copy{display:grid;gap:14px;font-size:20px}
 .con h2{font-size:clamp(48px,6vw,96px)}
+.con .all{font-size:24px;font-weight:600;line-height:1.35}
 .con .acts{margin-top:10px}
 
 /* training: a strip of yellow tape */
