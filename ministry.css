@@ -202,7 +202,7 @@ main .bands h2{font-size:clamp(46px,8vw,124px);line-height:1.04}
 .slab:focus-visible{outline-offset:-8px;box-shadow:none}
 .thanks{position:relative;isolation:isolate;min-height:720px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
 .thanks::before{content:"";position:absolute;inset:0;z-index:-1;max-width:none;background:linear-gradient(0deg,var(--ink) 4%,color-mix(in srgb,var(--ink) 50%,transparent) 45%,transparent)}
-.thanks .bg{z-index:-2;max-width:none;object-position:50% 72%}
+.thanks .bg{z-index:-2;max-width:none}
 .thanks>:not(.bg){width:100%}
 
 @media (max-width:1000px){
