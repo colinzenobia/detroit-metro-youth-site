@@ -19,4 +19,4 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 
 ## Before launch
 
-- The plan is GitHub Pages at `www.detroitmetroyouth.com`. The domain is managed in Squarespace. "Give to DMY" goes to the Detroit Metro District giving page, where people pick the "Youth Ministries" fund.
+- The site runs on GitHub Pages at `www.detroitmetroyouth.com`, so a push to `main` updates it. Keep the `CNAME` file. The domain is managed in Squarespace. "Give to DMY" goes to the Detroit Metro District giving page, where people pick the "Youth Ministries" fund.
