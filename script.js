@@ -3,8 +3,7 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-  // Events: a card drops off the day after its data-end date, and the ticker
-  // and the "Pick a night" step always follow whichever event is next.
+  // Events: a card drops off the day after its data-end date, and the ticker follows.
   const now = new Date();
   const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
   const cards = $$('.card');
@@ -15,17 +14,9 @@
     $$('.ticker-run span').forEach(s => {
       s.textContent = live.map(c => `${c.dataset.short} ${$('time', c).textContent}   +   `).join('').repeat(live.length < 4 ? 3 : 1);
     });
-    if (live[0] !== cards[0]) {
-      $('#next-text').textContent = `${live[0].dataset.short} is next, ${$('time', live[0]).textContent}.`;
-      const link = $('#next-link');
-      link.textContent = 'See the details';
-      link.href = $('a', live[0]).href;
-    }
   } else {
     $('.ticker').remove();
     $('.cards').innerHTML = '<p>New dates are on the way. Check Instagram @detmetyouth.</p>';
-    $('#next-text').textContent = 'New dates are on the way.';
-    $('#next-link').textContent = 'See all events';
   }
 
   // Scrolling dates: click to pause
@@ -43,10 +34,6 @@
   const arrows = () => $$('.arrow').forEach(b => { b.hidden = strip.scrollWidth <= strip.clientWidth + 4; });
   arrows();
   addEventListener('resize', arrows);
-
-  // Ministries: one open at a time (older browsers don't do this on their own)
-  const rows = $$('.rows details');
-  rows.forEach(d => d.addEventListener('toggle', () => d.open && rows.forEach(o => { if (o !== d) o.open = false; })));
 
   // Email signup: put your email tool's address in the form's action="" and it sends there.
   const form = $('.flyer form');

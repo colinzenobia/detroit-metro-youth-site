@@ -6,6 +6,9 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 
 - **Events:** each event is one `<article class="card">` in `index.html`. Set `data-end` to the last day of the event (`2027-02-13`). The card comes down the next day, and the scrolling dates follow the cards. The scrolling dates in `.ticker-run` are only a backup for when JavaScript is off.
 - **Events page:** `events.html` has one block per event, with `data-start` and `data-end`. Finished events get a "that's a wrap" stamp and the countdown moves on. Each event also has a file in `calendar/` for Apple and Outlook, so change that date too.
+- **New here:** `new.html`. The "Pick a night" step shows the first event that isn't over, from the `night` blocks, so update those when dates change.
+- **Photos:** `photos.html` has one `figure` per photo in the pile.
+- **Menu:** each page has its own copy, so add a new page to all of them.
 - **Ministry pages and Give:** one HTML file each, sharing `ministry.css` and `ministry.js`. The quiz verses are the list at the bottom of `ministry.js`.
 - **Team page:** `team.html` has one list item per person. For Alberto, replace the yellow `blank` box with an `<img class="grab">` like the others.
 - **Hands-on parts:** `play.js` runs the spray paint and photo pile, and `move.js` lets people drag any photo with `class="grab"`.
@@ -15,4 +18,4 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 
 ## Before launch
 
-- Pick a host and move the domain. "Give to DMY" goes to the Detroit Metro District giving page, where people choose the fund.
+- Pick a host and move the domain. "Give to DMY" goes to the Detroit Metro District giving page, where people pick the "Youth Ministries" fund.

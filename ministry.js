@@ -1,6 +1,15 @@
-// The hands-on parts of the ministry pages. Each block runs only where its page has it.
+// The hands-on parts of the inner pages. Each block runs only where its page has it.
 {
   const $ = s => document.querySelector(s);
+
+  // New here: "Pick a night" shows the first event that isn't over
+  const nights = [...document.querySelectorAll('.night')];
+  if (nights.length) {
+    const d = new Date();
+    const today = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+    const next = nights.find(n => !n.dataset.end || n.dataset.end >= today);
+    nights.forEach(n => { n.hidden = n !== next; });
+  }
 
   // Student Evangelism: a tab tears off when you take it
   document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', () => {
