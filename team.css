@@ -31,8 +31,6 @@
 .s .grab{--r:3deg;border-color:var(--ink)}
 .s2 .grab{--r:-2deg}
 .s h3{margin-top:16px;font-size:clamp(44px,5vw,84px)}
-.blank{display:grid;place-items:center;background:var(--yellow)}
-.blank span{max-width:5em;text-align:center;font:400 clamp(36px,3.8vw,62px)/1 var(--tag);transform:rotate(-8deg)}
 
 .talk{background:var(--violet);padding-block:90px;display:grid;gap:18px}
 .talk>*{width:100%;max-width:1440px;margin-inline:auto}
@@ -53,7 +51,6 @@
   .sections-in>h2{margin-bottom:44px}
   .num{font-size:78vw}
   .s h3{font-size:17vw}
-  .blank span{font-size:14vw}
   .talk{padding-block:64px}
 }
 @media (prefers-reduced-motion:no-preference){
