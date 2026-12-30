@@ -13,9 +13,10 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 - **Team page:** `team.html` has one list item per person. For Alberto, replace the yellow `blank` box with an `<img class="grab">` like the others.
 - **Hands-on parts:** `play.js` runs the spray paint, `photos.js` runs the photo pile, and `move.js` lets people drag any photo with `class="grab"`.
 - **Convention registration:** when the link is live, change the button on the first card and the first `night` block in `new.html`, and the button on `events.html`.
-- **Email signup:** put the email tool's form address in the form's `action=""`. Until then the form saves nothing and points people to Instagram.
+- **Email signup:** taken off for launch because there is no email tool yet. The old form is in the history of `index.html`.
+- **Old links:** `studentevangelism.html` forwards the old Squarespace address, and `404.html` catches the rest.
 - **Colors and fonts:** the `:root` block at the top of `styles.css`.
 
 ## Before launch
 
-- Pick a host and move the domain. "Give to DMY" goes to the Detroit Metro District giving page, where people pick the "Youth Ministries" fund.
+- The plan is GitHub Pages at `www.detroitmetroyouth.com`. The domain is managed in Squarespace. "Give to DMY" goes to the Detroit Metro District giving page, where people pick the "Youth Ministries" fund.

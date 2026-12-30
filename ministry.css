@@ -54,6 +54,11 @@ main .bands h2{font-size:clamp(46px,8vw,124px);line-height:1.04}
 .m3{background:var(--yellow);color:var(--ink)}
 .m4{background:var(--pink);color:var(--ink)}
 
+/* page not found */
+.lost-top{min-height:min(76svh,760px);justify-content:space-between;background:var(--violet)}
+.lost-top h1{font-size:calc(var(--wall)*.2);color:var(--lime);white-space:nowrap}
+.lost-top :focus-visible{outline-color:var(--white)}
+
 /* photos */
 .gallery{padding-bottom:0}
 .gallery h1{align-self:center}

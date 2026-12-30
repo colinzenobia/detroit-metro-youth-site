@@ -191,15 +191,11 @@ button{font-family:inherit;cursor:pointer}
 /* signup */
 .sign{padding-block:60px 70px}
 .flyer{max-width:1360px;margin:0 auto;padding:46px clamp(22px,4vw,60px) 54px;background:var(--pink);color:var(--ink);transform:rotate(-1deg);display:flex;align-items:center;gap:28px clamp(24px,4vw,60px)}
-.flyer form{flex:1;min-width:0;display:grid;gap:14px}
+.loop{flex:1;min-width:0;display:grid;justify-items:start;gap:18px}
+.loop p{font-size:20px;font-weight:500}
+.loop .btn{background:var(--ink);color:var(--white)}
 .flyer h2{font-size:clamp(54px,9.4vw,140px)}
-.flyer label{font-size:20px;font-weight:500}
-.field{display:flex;flex-wrap:wrap;gap:8px;max-width:640px}
-.field input{flex:1 1 200px;min-width:0;min-height:56px;padding:0 14px;border:3px solid var(--ink);border-radius:5px;background:var(--white);color:var(--ink);font:500 17px var(--body)}
-.field input::placeholder{color:var(--hint);opacity:1}
-.field .btn{min-height:56px;padding-inline:28px;background:var(--ink);color:var(--white)}
 .flyer :focus-visible{outline-color:var(--ink);box-shadow:none}
-.note{min-height:1.5em;font-weight:600}
 .flyer>img{flex:none;width:clamp(170px,20vw,250px);aspect-ratio:4/5;object-fit:cover;border:solid var(--white);border-width:10px 10px 40px;transform:rotate(7deg)}
 
 /* footer */

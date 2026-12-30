@@ -34,12 +34,4 @@
   const arrows = () => $$('.arrow').forEach(b => { b.hidden = strip.scrollWidth <= strip.clientWidth + 4; });
   arrows();
   addEventListener('resize', arrows);
-
-  // Email signup: put your email tool's address in the form's action="" and it sends there.
-  const form = $('.flyer form');
-  form.addEventListener('submit', e => {
-    if (form.getAttribute('action')) return;
-    e.preventDefault();
-    $('.note').textContent = 'Email signup isn’t open yet. For now, follow @detmetyouth on Instagram for dates.';
-  });
 }
