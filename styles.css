@@ -14,7 +14,7 @@
 html{overflow-x:clip;scroll-behavior:smooth}
 body{margin:0;overflow-x:clip;background:var(--ink);color:var(--white);font:17px/1.5 var(--body)}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:400;line-height:1;text-transform:uppercase;overflow-wrap:break-word}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--head);font-weight:400;line-height:1;text-transform:uppercase;overflow-wrap:break-word}
 p{margin:0}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -36,6 +36,9 @@ button{font-family:inherit;cursor:pointer}
 .lift{transition:transform .25s ease}
 .lift:hover{transform:rotate(0deg) translateY(-8px)}
 .big{font-size:clamp(56px,8vw,116px)}
+
+.links a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--lime)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
 
 /* hero */
 .hero{position:relative;min-height:780px;padding-block:20px 48px;display:flex;flex-direction:column;justify-content:space-between}
@@ -79,7 +82,7 @@ button{font-family:inherit;cursor:pointer}
 .pola-2{left:66%;top:21%;width:13%;aspect-ratio:5/6;border-color:var(--blue);transform:rotate(6deg)}
 .pola-3{right:2%;bottom:3%;width:14%;aspect-ratio:1;border-color:var(--pink);transform:rotate(-7deg)}
 .wall-tag-1{left:40%;top:5%;transform:rotate(-7deg)}
-.wall-tag-2{left:12%;bottom:5%;color:var(--blue);transform:rotate(-5deg)}
+.wall-tag-2{left:9%;bottom:4%;color:var(--blue);transform:rotate(-5deg)}
 
 /* why */
 .why{position:relative;padding-block:40px 50px}
@@ -158,13 +161,33 @@ button{font-family:inherit;cursor:pointer}
 .more{padding:8px var(--gut) 34px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 48px;font-size:20px}
 .more p{max-width:640px}
 
-/* gallery */
-.seen{padding-block:50px 40px;display:grid;gap:32px}
+/* gallery: a pile of prints, fanned out. --i is each print's place, 0 on top */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.seen{position:relative;padding-block:60px 50px;overflow:clip}
+.seen-head{text-align:center;color:var(--pink);font-size:calc(var(--wall)*.2);white-space:nowrap}
+.pile{--w:clamp(250px,30vw,440px);position:relative;height:calc(var(--w)*1.36);margin-top:calc(var(--wall)*-.075)}
+.print{--fan:.62;position:absolute;left:50%;top:0;width:var(--w);margin:0 0 0 calc(var(--w)/-2);padding:12px 12px 0;background:var(--white);color:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none;z-index:calc(20 - var(--i));transform:translateX(calc(var(--w)*var(--x,0)*var(--fan))) translateY(calc(var(--w)*var(--y,0))) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+.print img{width:100%;aspect-ratio:4/4.6;object-fit:cover;pointer-events:none}
+.print figcaption{padding:10px 4px 14px;font:400 34px/1 var(--tag);text-align:center}
+.print:nth-child(1){--x:0;--r:-3deg}.print:nth-child(2){--x:1;--y:.05;--r:6deg}.print:nth-child(3){--x:-1;--y:.04;--r:-8deg}.print:nth-child(4){--x:1.95;--y:.1;--r:3deg}.print:nth-child(5){--x:-1.95;--y:.09;--r:5deg}.print:nth-child(6){--x:2.8;--y:.03;--r:-6deg}.print:nth-child(7){--x:-2.8;--y:.02;--r:-4deg}.print:nth-child(8){--x:.3;--y:.02;--r:2deg}
+.js .print:first-child{cursor:grab}
+.print.held{transition:none;cursor:grabbing}
+.seen-foot{position:relative;z-index:21;margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 32px}
 .seen .link{color:var(--pink)}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.gal div{display:flex;flex-direction:column}
-.gal img{width:100%;object-fit:cover}
-.h1{height:380px}.h2{height:260px}.h3{height:420px}.h4{height:220px}
+
+/* spray cans */
+.paint{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.wall-sec.painting .paint{pointer-events:auto;cursor:crosshair;touch-action:none}
+.cans{position:relative;z-index:3;min-height:52px;margin-top:22px;display:flex;justify-content:center}
+.cans [hidden],.cans[hidden]{display:none}
+.can-set{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:8px 12px;background:var(--ink);border:3px solid var(--white)}
+.can{width:46px;height:46px;border:4px solid var(--ink);border-radius:50%;background:var(--c)}
+.can:hover{scale:1.1}
+.can[aria-pressed=true]{box-shadow:0 0 0 3px var(--white)}
+.can-clear{border:0;border-bottom:3px solid;background:none;color:var(--white);font-size:16px;margin-inline:8px}
+.can-done{padding-block:10px}
+.pola,.snap,.grab{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.drag{cursor:grabbing;z-index:2}
 
 /* signup */
 .sign{padding-block:60px 70px}
@@ -212,7 +235,9 @@ button{font-family:inherit;cursor:pointer}
   .rows details:nth-child(n) summary{flex-direction:row;justify-content:flex-start;padding:12px 16px;gap:14px}
   .rows summary img{width:36%;height:76px;flex:none}
   .rows summary span{flex:1;justify-content:space-between}
-  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pile{--w:66vw}
+  .print{--fan:.2}
+  .can-set{gap:8px}
 }
 
 /* motion: only for people who haven't asked for less of it */
@@ -222,28 +247,26 @@ button{font-family:inherit;cursor:pointer}
   @keyframes spray{from{clip-path:inset(-20% 105% -20% -5%)}to{clip-path:inset(-20% -5%)}}
   @keyframes deal{from{translate:140px 40px;rotate:8deg}to{translate:0 0;rotate:0deg}}
   @keyframes slidein{from{translate:var(--d,-60px) 0}to{translate:0 0}}
-  @keyframes drift{from{translate:0 var(--d,24px)}to{translate:0 0}}
   @keyframes rise{from{translate:0 60px}to{translate:0 0}}
   .ticker-run{animation:run 40s linear infinite}
   .snap{animation:slap .42s cubic-bezier(.2,1.3,.4,1) .25s backwards}
   .snap-2{animation-delay:.37s}.snap-3{animation-delay:.49s}
+  @keyframes slam{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+  .hero h1 span{display:inline-block;animation:slam .32s cubic-bezier(.3,0,.2,1) backwards}
+  .hero h1 span+span{animation-delay:.14s}
   .hero-title .tag{animation:spray .5s cubic-bezier(.3,0,.2,1) .65s backwards}
   .lift{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
   .rows svg{transition:transform .22s cubic-bezier(.2,1.3,.4,1)}
   .rows summary:hover svg{translate:4px -4px}
   @supports (animation-timeline:view()){
-    .slap,.spray,.card,.rows summary img,.gal div,.why-photo,.rise{animation:linear both;animation-timeline:view()}
+    .slap,.spray,.card,.why-photo,.rise{animation:linear both;animation-timeline:view()}
     .slap{animation-name:slap;animation-range:entry 20% cover 32%}
     .spray{animation-name:spray;animation-range:entry 60% cover 38%}
     .card{animation-name:deal;animation-timeline:view(block);animation-range:entry 0% cover 34%}
     .card:nth-child(2){animation-range:entry 8% cover 38%}
     .card:nth-child(n+3){animation-range:entry 16% cover 42%}
-    .rows summary img{animation-name:slidein;animation-range:entry 0% cover 30%}
-    .rows details:nth-child(even) img{--d:60px}
-    .gal div{animation-name:drift;animation-range:entry 0% cover 45%}
-    .gal div:nth-child(even){--d:70px}
     .why-photo{animation-name:slidein;animation-range:entry 0% cover 50%}
     .rise{animation-name:rise;animation-range:entry 0% cover 30%}
   }
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift,.print{transition:none}}

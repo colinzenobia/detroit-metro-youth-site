@@ -28,7 +28,7 @@
       <a href="#events">Events</a>
       <a href="#ministries">Ministries</a>
       <a href="#new">New here</a>
-      <a href="https://www.detroitmetroyouth.com/team">Our team</a>
+      <a href="team.html">Our team</a>
       <a class="give" href="https://www.detroitmetroyouth.com/give">Give</a>
     </div>
   </nav>
@@ -38,7 +38,7 @@
   </div>
   <div class="hero-copy">
     <img class="snap snap-1 lift desk" src="images/quiz.webp" alt="A Bible quizzer answering into a microphone" width="649" height="815">
-    <div class="hero-title"><h1>Live boldly</h1> <span class="tag">for Christ</span></div>
+    <div class="hero-title"><h1><span>Live</span> <span>boldly</span></h1> <span class="tag">for Christ</span></div>
     <p>Middle school, high school and young adults from across metro Detroit.</p>
     <a class="btn" href="#events">See what’s next</a>
   </div>
@@ -54,6 +54,18 @@
   <img class="pola pola-1 lift slap" src="images/room.webp" alt="A full room of students listening to a session" width="700" height="455" loading="lazy">
   <img class="pola pola-2 lift slap" src="images/campus.webp" alt="A student praying outdoors on a college campus" width="765" height="900" loading="lazy">
   <img class="pola pola-3 lift slap" src="images/leader.webp" alt="A student leader praying with both arms out" width="800" height="1100" loading="lazy">
+  <canvas class="paint" aria-hidden="true"></canvas>
+  <div class="cans" hidden>
+    <button class="btn can-go" type="button" aria-expanded="false">Grab a spray can</button>
+    <div class="can-set" role="group" aria-label="Paint color" hidden>
+      <button class="can" type="button" style="--c:var(--pink)" aria-label="Pink" aria-pressed="true"></button>
+      <button class="can" type="button" style="--c:var(--blue)" aria-label="Blue" aria-pressed="false"></button>
+      <button class="can" type="button" style="--c:var(--yellow)" aria-label="Yellow" aria-pressed="false"></button>
+      <button class="can" type="button" style="--c:var(--white)" aria-label="White" aria-pressed="false"></button>
+      <button class="link can-clear" type="button">Clean the wall</button>
+      <button class="btn can-done" type="button">Done</button>
+    </div>
+  </div>
   <span class="tag wall-tag-1 spray" aria-hidden="true">all of detroit</span>
   <span class="tag wall-tag-2 spray" aria-hidden="true">that’s you</span>
 </section>
@@ -165,13 +177,18 @@
 </section>
 
 <section class="seen">
-  <div class="row-head sec"><h2 class="big">Seen at DMY</h2><a class="link" href="https://www.instagram.com/detmetyouth/">More on Instagram @detmetyouth</a></div>
-  <div class="gal">
-    <div><img class="h1" src="images/lift.webp" alt="Hands raised under purple light" width="800" height="978" loading="lazy"><img class="h2" src="images/quiz.webp" alt="A Bible quizzer answering into a microphone" width="649" height="815" loading="lazy"></div>
-    <div><img class="h2" src="images/room.webp" alt="A full room of students listening to a session" width="700" height="455" loading="lazy"><img class="h1" src="images/leader.webp" alt="A student leader praying with both arms out" width="800" height="1100" loading="lazy"></div>
-    <div class="desk"><img class="h3" src="images/singer.webp" alt="Worship team singing on stage" width="800" height="1100" loading="lazy"><img class="h4" src="images/hands.webp" alt="Raised hands in black and white" width="723" height="376" loading="lazy"></div>
-    <div class="desk"><img class="h4" src="images/hyphen.webp" alt="Friends worshiping side by side in black and white" width="706" height="442" loading="lazy"><img class="h3" src="images/convention.webp" alt="A preacher and worship leader on the convention stage" width="800" height="1000" loading="lazy"></div>
+  <h2 class="seen-head">Seen at DMY</h2>
+  <div class="pile">
+    <figure class="print" style="--i:0"><img src="images/singer.webp" alt="A worship leader singing on stage" width="800" height="1100" loading="lazy" draggable="false"><figcaption>unity rally</figcaption></figure>
+    <figure class="print" style="--i:1"><img src="images/crowd-800.webp" alt="A packed room with hands raised in worship" width="800" height="533" loading="lazy" draggable="false"><figcaption>packed out</figcaption></figure>
+    <figure class="print" style="--i:2"><img src="images/quiz.webp" alt="A Bible quizzer answering into a microphone" width="649" height="815" loading="lazy" draggable="false"><figcaption>quizzing</figcaption></figure>
+    <figure class="print" style="--i:3"><img src="images/camp.webp" alt="Three campers in blue team shirts" width="800" height="889" loading="lazy" draggable="false"><figcaption>camp</figcaption></figure>
+    <figure class="print" style="--i:4"><img src="images/lift.webp" alt="Hands raised under purple light" width="800" height="978" loading="lazy" draggable="false"><figcaption>hands up</figcaption></figure>
+    <figure class="print" style="--i:5"><img src="images/convention.webp" alt="A preacher and worship leader on the convention stage" width="800" height="1000" loading="lazy" draggable="false"><figcaption>convention</figcaption></figure>
+    <figure class="print" style="--i:6"><img src="images/campus.webp" alt="A student praying outdoors on a college campus" width="765" height="900" loading="lazy" draggable="false"><figcaption>on campus</figcaption></figure>
+    <figure class="print" style="--i:7"><img src="images/hyphen.webp" alt="Friends worshiping side by side in black and white" width="706" height="442" loading="lazy" draggable="false"><figcaption>hyphen</figcaption></figure>
   </div>
+  <div class="seen-foot sec"><button class="btn toss" type="button" hidden>Next photo</button><a class="link" href="https://www.instagram.com/detmetyouth/">More on Instagram @detmetyouth</a><p class="sr" role="status"></p></div>
 </section>
 
 <img class="tear flip" src="images/tear-dark.webp" alt="" width="2000" height="158" loading="lazy">
@@ -201,6 +218,8 @@
   </div>
 </footer>
 <script src="menu.js"></script>
+<script src="move.js"></script>
+<script src="play.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

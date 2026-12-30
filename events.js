@@ -32,4 +32,14 @@
     const c = e.key === 'Escape' && cals.find(x => x.open);
     if (c) { c.open = false; c.querySelector('summary').focus(); }
   });
+
+  // The photos inside "2027" drift with the mouse
+  const hero = document.querySelector('.year'), digits = document.querySelector('.digits');
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    hero.addEventListener('pointermove', e => {
+      const b = hero.getBoundingClientRect();
+      digits.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 2 - 1).toFixed(3));
+      digits.style.setProperty('--my', ((e.clientY - b.top) / b.height * 2 - 1).toFixed(3));
+    });
+  }
 }

@@ -1,10 +1,7 @@
 /* Hallmark v2.0.0 · genre: playful · theme: DMY street collage (project system) · page: events, job: attend, hero: poster, signature: the year cut out of photos */
 /* Events page. Colors and type come from styles.css. */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ev-page [id]{scroll-margin-top:20px}
 .ev-page .poster{scroll-margin-top:90px}
-.ev-page [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--lime)}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
 abbr{text-decoration:none}
 
 /* hero: the year, cut out of photos */
@@ -12,7 +9,7 @@ abbr{text-decoration:none}
 .year .nav{color:var(--white)}
 .year h1{position:relative;align-self:center;--n:min(46vw,68svh,860px)}
 .digits{display:flex;font-size:var(--n);line-height:1;letter-spacing:0}
-.digits span{display:block;margin-inline:-.012em;padding:0 .02em;color:transparent;background:var(--ink) center/cover;-webkit-background-clip:text;background-clip:text}
+.digits span{display:block;margin-inline:-.012em;padding:0 .02em;color:transparent;background:var(--ink) calc(50% + var(--mx,0)*22%) calc(50% + var(--my,0)*14%)/auto 125%;-webkit-background-clip:text;background-clip:text}
 .d1{background-image:url(images/crowd.webp)!important;transform:rotate(-2deg)}
 .d2{background-image:url(images/singer.webp)!important;transform:translateY(2%) rotate(1.5deg)}
 .d3{background-image:url(images/leader.webp)!important;transform:rotate(-1deg)}

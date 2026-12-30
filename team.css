@@ -1,0 +1,65 @@
+/* Hallmark v2.0.0 · genre: playful · theme: DMY street collage (project system) · page: team, job: join, hero: index, signature: the team's own baby pictures */
+.team-top{background:var(--pink);color:var(--ink);padding-block:20px 0;display:flex;flex-direction:column}
+.team-top .nav{color:var(--white)}
+.team-title{position:relative;align-self:center;margin-top:60px}
+.team-title h1{font-size:calc(var(--wall)*.178);white-space:nowrap}
+.team-title .tag{right:0;top:-.42em;z-index:3;padding:.1em .3em .16em;background:var(--violet);color:var(--white);font-size:clamp(28px,4.6vw,74px);transform:rotate(4deg)}
+.crew{background:linear-gradient(var(--pink) 62%,var(--ink) 62%);padding-bottom:90px}
+.crew ul,.sections ul{list-style:none;margin:0 auto;padding:0;max-width:1440px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.crew ul{margin-top:calc(var(--wall)*-.035)}
+.m,.s{position:relative;min-width:0}
+.grab{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border:solid var(--white);border-width:12px;transform:rotate(var(--r,0deg))}
+.m:nth-child(1) .grab{--r:-3deg}
+.m:nth-child(2) .grab{--r:1.5deg;border-color:var(--lime)}
+.m:nth-child(3) .grab{--r:-1.5deg;border-color:var(--blue)}
+.m:nth-child(2){margin-top:46px}
+.m h2,.s h3{position:relative;z-index:2;line-height:.98;pointer-events:none}
+.m h2{margin-top:-.62em;font-size:clamp(56px,7.8vw,132px);color:var(--lime);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
+.m h2 span,.s h3 span{display:block}
+.m:nth-child(2) h2{color:var(--pink)}
+.m:nth-child(3) h2{color:var(--blue)}
+.m p,.s p{margin-top:12px;font-size:20px;font-weight:600}
+
+.sections{background:var(--paper);color:var(--ink);padding-block:90px 110px;overflow:clip}
+.sections-in{max-width:1440px;margin:0 auto}
+.sections-in>h2{margin-bottom:70px;color:var(--violet);font-size:clamp(50px,9.4vw,150px)}
+.s{padding-left:26%}
+.num{position:absolute;left:-.04em;top:-.1em;font:400 clamp(220px,30vw,470px)/1 var(--head);color:var(--c)}
+.s1{--c:var(--pink)}
+.s2{--c:var(--violet);margin-top:60px}
+.s3{--c:var(--blue)}
+.s .grab{--r:3deg;border-color:var(--ink)}
+.s2 .grab{--r:-2deg}
+.s h3{margin-top:16px;font-size:clamp(44px,5vw,84px)}
+.blank{display:grid;place-items:center;background:var(--yellow)}
+.blank span{max-width:5em;text-align:center;font:400 clamp(36px,3.8vw,62px)/1 var(--tag);transform:rotate(-8deg)}
+
+.talk{background:var(--violet);padding-block:90px;display:grid;gap:18px}
+.talk>*{width:100%;max-width:1440px;margin-inline:auto}
+.talk h2{font-size:clamp(64px,12vw,190px)}
+.talk p{font-size:22px;font-weight:500}
+
+@media (max-width:760px){
+  .team-title{margin-top:60px}
+  .team-title .tag{top:-1.1em}
+  .crew{background:linear-gradient(var(--pink) 300px,var(--ink) 300px);padding-bottom:64px}
+  .crew ul,.sections ul{grid-template-columns:minmax(0,1fr);gap:52px}
+  .crew ul{margin-top:0;padding-top:6px}
+  .m:nth-child(2),.s2{margin-top:0}
+  .m:nth-child(2){padding-left:12%}
+  .m:nth-child(odd){padding-right:12%}
+  .m h2{font-size:23vw}
+  .sections{padding-block:64px 72px}
+  .sections-in>h2{margin-bottom:44px}
+  .num{font-size:78vw}
+  .s h3{font-size:17vw}
+  .blank span{font-size:14vw}
+  .talk{padding-block:64px}
+}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes drop{from{opacity:0;translate:0 -50px;rotate:5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+  .m .grab{animation:drop .45s cubic-bezier(.2,1.2,.4,1) backwards}
+  .m:nth-child(2) .grab{animation-delay:.1s}
+  .m:nth-child(3) .grab{animation-delay:.2s}
+  .team-title .tag{animation:spray .5s cubic-bezier(.3,0,.2,1) .5s backwards}
+}
