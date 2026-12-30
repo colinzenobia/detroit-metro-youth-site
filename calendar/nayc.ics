@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Detroit Metro Youth//Events//EN
+BEGIN:VEVENT
+UID:nayc-2027@detroitmetroyouth.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270731
+SUMMARY:North American Youth Congress
+LOCATION:Lucas Oil Stadium\, Indianapolis
+URL:https://www.detroitmetroyouth.com/
+END:VEVENT
+END:VCALENDAR

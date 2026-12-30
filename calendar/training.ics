@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Detroit Metro Youth//Events//EN
+BEGIN:VEVENT
+UID:training-2027@detroitmetroyouth.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Youth Workers Training
+URL:https://www.detroitmetroyouth.com/
+END:VEVENT
+END:VCALENDAR

@@ -3,19 +3,6 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-  // Phone menu
-  const menuBtn = $('.menu-btn'), links = $('.links');
-  const setMenu = open => {
-    links.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = open ? 'Close' : 'Menu';
-  };
-  menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
-  links.addEventListener('click', e => e.target.closest('a') && setMenu(false));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
-  });
-
   // Events: a card drops off the day after its data-end date, and the ticker
   // and the "Pick a night" step always follow whichever event is next.
   const now = new Date();
