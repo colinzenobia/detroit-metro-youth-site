@@ -1,0 +1,14 @@
+# Detroit Metro Youth website
+
+Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `index.html` to see the page.
+
+## Common changes
+
+- **Events:** each event is one `<article class="card">` in `index.html`. Set `data-end` to the last day of the event (`2027-02-13`). The card comes down the next day, and the scrolling dates follow the cards. The scrolling dates in `.ticker-run` are only a backup for when JavaScript is off.
+- **Convention registration:** when the link is live, change the button on the first card and the "Pick a night" step (`#next-text`, `#next-link`).
+- **Email signup:** put the email tool's form address in the form's `action=""`. Until then the form saves nothing and points people to Instagram.
+- **Colors and fonts:** the `:root` block at the top of `styles.css`.
+
+## Before launch
+
+The team, give, events and ministry links still go to pages on the current Squarespace site. Those pages need new versions here before the domain moves.
