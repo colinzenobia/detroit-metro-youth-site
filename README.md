@@ -11,8 +11,8 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 - **Menu:** each page has its own copy, so add a new page to all of them.
 - **Ministry pages and Give:** one HTML file each, sharing `ministry.css` and `ministry.js`. The quiz verses are the list at the bottom of `ministry.js`.
 - **Team page:** `team.html` has one list item per person. For Alberto, replace the yellow `blank` box with an `<img class="grab">` like the others.
-- **Hands-on parts:** `play.js` runs the spray paint and photo pile, and `move.js` lets people drag any photo with `class="grab"`.
-- **Convention registration:** when the link is live, change the button on the first card and the "Pick a night" step (`#next-text`, `#next-link`), and the button on `events.html`.
+- **Hands-on parts:** `play.js` runs the spray paint, `photos.js` runs the photo pile, and `move.js` lets people drag any photo with `class="grab"`.
+- **Convention registration:** when the link is live, change the button on the first card and the first `night` block in `new.html`, and the button on `events.html`.
 - **Email signup:** put the email tool's form address in the form's `action=""`. Until then the form saves nothing and points people to Instagram.
 - **Colors and fonts:** the `:root` block at the top of `styles.css`.
 
