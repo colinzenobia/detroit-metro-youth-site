@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. Open `inde
 - **Ministry pages and Give:** one HTML file each, sharing `ministry.css` and `ministry.js`. The quiz verses are the list at the bottom of `ministry.js`.
 - **Team page:** `team.html` has one list item per person. Baby pictures are `images/team-*.webp`, 900 by 1200.
 - **Hands-on parts:** `play.js` runs the spray paint, `photos.js` runs the photo pile, and `move.js` lets people drag any photo with `class="grab"`.
-- **Convention registration:** when the link is live, change the button on the first card and the first `night` block in `new.html`, and the button on `events.html`.
+- **Detroit Metro Convention registration:** when the link is live, change the button on the first card and the first `night` block in `new.html`, and the button on `events.html`.
 - **Email signup:** taken off for launch because there is no email tool yet. The old form is in the history of `index.html`.
 - **Old links:** `studentevangelism.html` forwards the old Squarespace address, and `404.html` catches the rest.
 - **Colors and fonts:** the `:root` block at the top of `styles.css`.
