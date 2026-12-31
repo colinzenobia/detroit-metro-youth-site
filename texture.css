@@ -1,0 +1,66 @@
+/* Hallmark v2.0.0 · genre: playful · theme: DMY street collage (project system) · shared by every page: the paper layer. Load it last. */
+/* Grain and creases on every color, torn edges between bands, worn ink on big headlines, real prints for photos. */
+:root{
+  --grain:url(images/paper/grain.webp); --crumple:url(images/paper/crumple.webp); --worn:url(images/paper/worn.webp);
+  --paper-tex:var(--grain),var(--crumple); --tape:#e9dfb6d9; --shade:#0b081280;
+}
+body,.ticker,.events,.doors,.sign,.flyer::before,.foot,.nav,.card::before,.card time,.ph::before,.ph::after,.btn,.menu-btn,.links .give,.tape{background-image:var(--paper-tex);background-size:420px,1100px}
+.btn,.menu-btn,.links .give,.card time{background-size:420px,500px;border-radius:3px 6px 2px 5px/5px 2px 6px 3px}
+.nav{border-radius:5px 9px 4px 8px/8px 5px 9px 4px}
+@media (max-width:760px){.links .give{background-image:none}}
+
+/* the hero photo is a creased poster */
+.hero-bg::after{background:var(--grain) 0 0/420px,var(--crumple) 0 0/1300px,linear-gradient(180deg,color-mix(in srgb,var(--ink) 35%,transparent),color-mix(in srgb,var(--ink) 0%,transparent) 25%,color-mix(in srgb,var(--ink) 12%,transparent) 48%,color-mix(in srgb,var(--ink) 90%,transparent))}
+
+/* worn ink */
+.hero h1,.wall,.events h2,.doors h2,.flyer h2,.foot-name{-webkit-mask:var(--worn) 0 0/700px;mask:var(--worn) 0 0/700px}
+.doors li:nth-child(2) h2,.foot-name{-webkit-mask-position:-260px -180px;mask-position:-260px -180px}
+.events h2,.flyer h2{-webkit-mask-size:480px;mask-size:480px}
+
+/* bands are torn sheets, each laid over the one before */
+.events,.doors,.sign,.foot{--x:0px;position:relative;margin-top:-64px;-webkit-mask:url(images/paper/rip.webp) var(--x) 0/1800px 72px repeat-x,linear-gradient(var(--ink) 0 0) 0 71px/100% calc(100% - 71px) no-repeat;mask:url(images/paper/rip.webp) var(--x) 0/1800px 72px repeat-x,linear-gradient(var(--ink) 0 0) 0 71px/100% calc(100% - 71px) no-repeat}
+.events::before,.doors::before,.sign::before,.foot::before{content:"";position:absolute;inset:0 0 auto;height:72px;background:url(images/paper/lip.webp) var(--x) 0/1800px 72px repeat-x;pointer-events:none}
+.doors{--x:-700px}.sign{--x:-1250px;background-color:var(--ink)}.foot{--x:-380px}
+.wall-sec{padding-bottom:120px}
+.events{padding-block:120px 130px}
+.doors{padding-block:100px 120px}
+.sign{padding-block:140px 150px}
+.foot{padding-top:120px}
+
+/* loose sheets: event cards and the pink flyer */
+.card,.flyer{background:none;filter:drop-shadow(0 10px 9px var(--shade))}
+.card,.flyer{isolation:isolate}
+.card::before,.flyer::before{content:"";position:absolute;z-index:-1;inset:-7px;background-color:var(--ink);-webkit-mask:url(images/paper/sheet-tall.webp) 0 0/100% 100%;mask:url(images/paper/sheet-tall.webp) 0 0/100% 100%}
+.flyer{position:relative}
+.flyer::before{inset:-10px;background-color:var(--pink);-webkit-mask-image:url(images/paper/sheet-wide.webp);mask-image:url(images/paper/sheet-wide.webp)}
+
+/* photos are prints: paper border, scuffs, a shadow and sometimes tape */
+.ph{--b:var(--white);--e:.5vw;display:block;isolation:isolate;filter:drop-shadow(0 6px 6px var(--shade))}
+.ph.ph{border:0;padding:var(--e)}
+.ph>img{width:100%;height:100%;object-fit:cover;object-position:inherit;pointer-events:none}
+.ph::before,.ph::after{content:"";position:absolute;inset:0;pointer-events:none}
+.ph::before{z-index:-1;background-color:var(--b);-webkit-mask:url(images/paper/print.webp) 0 0/100% 100%;mask:url(images/paper/print.webp) 0 0/100% 100%}
+.ph::after{inset:var(--e);background-size:420px,620px}
+.pola.ph{padding-bottom:2vw}
+.pola.ph::after{bottom:2vw}
+.pola-1{--b:var(--yellow)}.pola-2{--b:var(--blue)}.pola-3{--b:var(--pink)}
+.snap{--e:6px}
+.snap.ph{position:relative}
+.doors .ph{position:relative;grid-area:1/2/3/3;width:calc(var(--wall)*.21);aspect-ratio:4/3;--e:9px;--b:var(--pink);transform:rotate(4deg)}
+.doors .ph>img{grid-area:auto;width:100%;aspect-ratio:auto;border:0;transform:none!important}
+.doors li:nth-child(2) .ph{grid-area:1/1/3/2;--b:var(--lime);transform:rotate(-4deg)}
+.doors li:nth-child(3) .ph{--b:var(--blue);transform:rotate(-3deg)}
+.flyer>.ph{position:relative;flex:none;--e:10px;width:clamp(170px,20vw,250px);aspect-ratio:4/5;transform:rotate(7deg)}
+.flyer>.ph.ph{padding-bottom:40px}
+.flyer>.ph::after{bottom:40px}
+.tape{position:absolute;z-index:2;left:50%;top:-15px;width:92px;height:30px;margin-left:-46px;background-color:var(--tape);transform:rotate(-4deg);clip-path:polygon(0 0,3% 12%,0 25%,3% 38%,0 50%,3% 62%,0 75%,3% 88%,0 100%,100% 100%,97% 88%,100% 75%,97% 62%,100% 50%,97% 38%,100% 25%,97% 12%,100% 0)}
+.tape.r{left:auto;right:-26px;top:-4px;margin:0;transform:rotate(38deg)}
+.pola .tape{width:5.4vw;height:1.9vw;margin-left:-2.7vw;top:-1vw}
+@media (prefers-reduced-motion:no-preference){.doors .ph{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}.doors li:hover .ph{transform:rotate(0deg) scale(1.06)}}
+@media (max-width:760px){
+  .doors li:nth-child(n) .ph{grid-area:1/2/3/3;width:25vw;--e:5px}
+  .wall-sec{padding-bottom:124px}
+  .wall-tag-2{bottom:70px}.pola-3{bottom:78px}
+  .hero h1,.wall,.events h2,.doors h2,.flyer h2,.foot-name{-webkit-mask-size:300px;mask-size:300px}
+  .events{padding-block:100px 100px}.doors{padding-block:84px 100px}.sign{padding-block:110px 120px}.foot{padding-top:100px}
+}
