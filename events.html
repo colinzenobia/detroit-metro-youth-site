@@ -43,6 +43,17 @@
 <main id="main">
 <nav class="dates" aria-label="Jump to an event"><ol><li><a href="#convention"><b>Feb</b><strong>12</strong><span>Convention</span></a></li><li><a href="#training"><b>Mar</b><strong>6</strong><span>Training</span></a></li><li><a href="#nayc"><b>Jul</b><strong>28</strong><span>NAYC</span></a></li><li><a href="#camp"><b>Aug</b><strong>10</strong><span>Camp</span></a></li><li><a href="#rally"><b>Aug</b><strong>27</strong><span>Unity Rally</span></a></li><li><a href="#summit"><b>Aug</b><strong>28</strong><span>Summit</span></a></li><li><a href="#revival"><b>Sept</b><strong>10</strong><span>Tent Revival</span></a></li><li><a href="#hyphen"><b>Oct</b><strong>22</strong><span>Hyphen</span></a></li></ol></nav>
 
+<!-- Counts down to whichever event is next. events.js fills it in and shows it. -->
+<section class="count sec" hidden>
+  <div class="count-in">
+    <div class="count-copy">
+      <h2><span class="sr" id="count-say"></span><span aria-hidden="true"><b id="count-num"></b> <span id="count-unit"></span></span></h2>
+      <p id="count-text"></p>
+    </div>
+    <svg class="count-art" viewBox="0 0 1175 868" aria-hidden="true"><g id="count-beams"></g><g id="count-rays"></g><use href="images/dmy.svg#figure"/></svg>
+  </div>
+</section>
+
 <!-- Every event carries data-start and data-end. It gets a "that's a wrap" stamp the day after data-end. -->
 <section class="con sec event" id="convention" data-short="Convention" data-start="2027-02-12" data-end="2027-02-13">
   <p class="con-date rise"><time datetime="2027-02-12">Feb 12-13</time></p>
