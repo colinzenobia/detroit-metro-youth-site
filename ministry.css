@@ -32,6 +32,7 @@ main p{font-size:20px}
 
 /* ministries */
 .people{background:var(--paper);color:var(--ink);padding-bottom:34px}
+.people.top .nav{margin-bottom:44px}
 .people h1{align-self:center;font-size:calc(var(--wall)*.148);color:var(--violet);white-space:nowrap}
 .people p{width:100%;max-width:1440px;margin:14px auto 0;font-size:22px;font-weight:600}
 .bands{list-style:none;margin:0;padding:0}

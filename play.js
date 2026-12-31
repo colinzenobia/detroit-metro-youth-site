@@ -51,6 +51,36 @@
     }
     ctx.globalAlpha = 1;
   };
+  // The logo stencil: one tap sprays the whole logo
+  const stencil = $('.stencil'), logo = new Image();
+  let stamping = false;
+  stencil.addEventListener('click', e => {
+    stencil.setAttribute('aria-pressed', stamping = !stamping);
+    logo.src ||= 'images/dmy.svg';
+    // From the keyboard there is no wall to tap, so spray one in the middle
+    if (stamping && !e.detail) logo.decode().then(() => stamp(canvas.width / 2, canvas.height / 2));
+  });
+  const stamp = (x, y) => {
+    if (!logo.complete || !logo.naturalWidth) return;
+    const w = Math.max(170, wall.clientWidth * .24) * scale, h = w * 1137 / 1175, pad = w * .12;
+    const cut = document.createElement('canvas'), c = cut.getContext('2d');
+    cut.width = w + pad * 2; cut.height = h + pad * 2;
+    c.drawImage(logo, pad, pad, w, h);
+    c.globalCompositeOperation = 'source-in';
+    c.fillStyle = color; c.fillRect(0, 0, cut.width, cut.height);
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate((Math.random() - .5) * .28);
+    ctx.shadowColor = color; ctx.shadowBlur = 9 * scale;
+    ctx.drawImage(cut, -cut.width / 2, -cut.height / 2);
+    ctx.shadowBlur = 0; ctx.fillStyle = color;
+    for (let i = 0; i < 170; i++) {
+      const a = Math.random() * 6.283, d = w * (.36 + Math.random() * .3), s = (Math.random() * 2 + .5) * scale;
+      ctx.globalAlpha = .3 + Math.random() * .6;
+      ctx.fillRect(Math.cos(a) * d, Math.sin(a) * d, s, s);
+    }
+    ctx.restore();
+    for (const dx of [-.2, .02, .17]) drip(x + w * dx, y + h * .46);
+  };
   const at = e => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) * scale, (e.clientY - b.top) * scale]; };
   const stroke = e => {
     const [x, y] = at(e), [px, py] = last || [x, y];
@@ -74,6 +104,7 @@
   };
   canvas.addEventListener('pointerdown', e => {
     if (e.button) return;
+    if (stamping) return stamp(...at(e));
     canvas.setPointerCapture(e.pointerId);
     last = null; stroke(e); drip(...at(e));
   });

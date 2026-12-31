@@ -46,8 +46,9 @@ button{font-family:inherit;cursor:pointer}
 .hero-bg img{object-fit:cover;object-position:45% 40%}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 35%,transparent),color-mix(in srgb,var(--ink) 0%,transparent) 25%,color-mix(in srgb,var(--ink) 12%,transparent) 48%,color-mix(in srgb,var(--ink) 90%,transparent))}
 .nav{position:relative;z-index:3;align-self:center;width:100%;max-width:880px;min-height:56px;padding:6px 8px 6px 20px;border-radius:8px;background:var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
-.logo{display:flex;align-items:center;min-height:44px}
-.logo img{width:73px;height:24px}
+/* the logo is a die-cut sticker slapped on the menu bar */
+.logo{position:relative;z-index:1;width:108px;min-height:44px;margin-block:-14px -46px}
+.logo img{width:108px;max-width:none;transform:rotate(-5deg)}
 .links{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .links a{padding:11px 0;text-decoration:none}
 .links a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -185,6 +186,11 @@ button{font-family:inherit;cursor:pointer}
 .can[aria-pressed=true]{box-shadow:0 0 0 3px var(--white)}
 .can-clear{border:0;border-bottom:3px solid;background:none;color:var(--white);font-size:16px;margin-inline:8px}
 .can-done{padding-block:10px}
+.stencil{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 14px 4px 8px;border:3px solid var(--white);background:none;color:var(--white);font-size:16px;font-weight:700}
+.stencil svg{width:36px;height:36px;fill:currentColor}
+.stencil:hover{border-style:dashed}
+.stencil:active{transform:translateY(2px)}
+.stencil[aria-pressed=true]{background:var(--white);color:var(--ink)}
 .pola,.snap,.grab{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .drag{cursor:grabbing;z-index:2}
 
@@ -199,10 +205,18 @@ button{font-family:inherit;cursor:pointer}
 .flyer>img{flex:none;width:clamp(170px,20vw,250px);aspect-ratio:4/5;object-fit:cover;border:solid var(--white);border-width:10px 10px 40px;transform:rotate(7deg)}
 
 /* footer */
-.foot{overflow:clip;background:var(--lime);color:var(--ink);padding-block:44px 32px}
-.foot-in{max-width:1600px;margin:0 auto;display:grid;gap:30px}
-.foot-name{font:400 clamp(32px,calc(11.7vw - 5px),190px)/1 var(--head);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
-.foot-links{padding-top:22px;border-top:3px solid;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 32px;font-weight:600}
+.foot{overflow:clip;background:var(--lime);color:var(--ink);padding-block:64px 32px}
+.foot-in{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.spirit{grid-area:1/2;position:relative;width:clamp(300px,36vw,580px);margin-right:clamp(0px,5vw,90px)}
+.spirit svg{display:block;width:100%;overflow:visible;fill:currentColor}
+.beams,.ray{transform-origin:1000px 147px}
+.beams{fill:var(--white)}
+.js .beams{opacity:0;transform:scale(.2)}
+.js .lit .beams{opacity:1;transform:none}
+.sun{position:absolute;left:85.1%;top:17%;width:22%;aspect-ratio:1;translate:-50% -50%;padding:0;border:0;border-radius:50%;background:none}
+.sun-tag{left:79%;top:45%;font-size:clamp(24px,2.2vw,36px);transform:rotate(-7deg)}
+.foot-name{position:relative;grid-area:2/1/3/3;font:400 clamp(32px,calc(11.7vw - 5px),190px)/1 var(--head);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.foot-links{position:relative;grid-area:1/1;padding-bottom:34px;display:grid;justify-items:start;gap:4px;font-size:18px;font-weight:600}
 .foot-links a{padding:10px 0;overflow-wrap:anywhere}
 .foot :focus-visible{outline-color:var(--ink);box-shadow:none}
 
@@ -234,6 +248,15 @@ button{font-family:inherit;cursor:pointer}
   .pile{--w:66vw}
   .print{--fan:.2}
   .can-set{gap:8px}
+  .logo,.logo img{width:88px}
+  .logo{margin-block:-12px -34px}
+  .links{padding-top:34px}
+  .foot{padding-top:48px}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .spirit{grid-area:auto;width:min(100%,360px);margin-inline:auto}
+  .sun-tag{left:69%;top:50%}
+  .foot-name,.foot-links{grid-area:auto}
+  .foot-links{margin-top:18px;padding:18px 0 0;border-top:3px solid;justify-items:stretch}
 }
 
 /* motion: only for people who haven't asked for less of it */
@@ -251,6 +274,13 @@ button{font-family:inherit;cursor:pointer}
   .hero h1 span{display:inline-block;animation:slam .32s cubic-bezier(.3,0,.2,1) backwards}
   .hero h1 span+span{animation-delay:.14s}
   .hero-title .tag{animation:spray .5s cubic-bezier(.3,0,.2,1) .65s backwards}
+  .logo img{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
+  .logo:hover img{transform:rotate(4deg) scale(1.08)}
+  .logo:active img{transform:rotate(0deg) scale(.96)}
+  .beams{transition:transform .5s cubic-bezier(.2,0,0,1),opacity .2s ease-out}
+  .lit .ray{animation:burst .42s cubic-bezier(.2,1.6,.4,1) backwards}
+  .lit .ray:nth-of-type(3){animation-delay:.05s}.lit .ray:nth-of-type(4){animation-delay:.1s}
+  @keyframes burst{from{transform:scale(.45)}to{transform:scale(1)}}
   .doors img{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
   .lift{transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
   @supports (animation-timeline:view()){
@@ -261,6 +291,8 @@ button{font-family:inherit;cursor:pointer}
     .card:nth-child(2){animation-range:entry 8% cover 38%}
     .card:nth-child(n+3){animation-range:entry 16% cover 42%}
     .why-photo{animation-name:slidein;animation-range:entry 0% cover 50%}
+    .foot:not(.lit) .ray{animation:burst linear both;animation-timeline:view();animation-range:entry 30% entry 100%}
+    .foot:not(.lit) .ray:nth-of-type(3){animation-range:entry 45% cover 30%}
     .rise{animation-name:rise;animation-range:entry 0% cover 30%}
   }
 }
